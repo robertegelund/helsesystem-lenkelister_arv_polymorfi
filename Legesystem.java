@@ -282,20 +282,23 @@ public abstract class Legesystem {
     }
 
     private static String leggTilPasienter(Scanner sc, Boolean leggeTilKunEn) {
-        try {
-            String nesteLinje = sc.hasNextLine() ? sc.nextLine() : null;
-            while (nesteLinje != null && !nesteLinje.contains("#")) {
+        String nesteLinje = sc.hasNextLine() ? sc.nextLine() : null;
+        while (nesteLinje != null && !nesteLinje.contains("#")) {
+            try {
                 String[] deler = nesteLinje.trim().split(",");
                 leggTilPasient(deler[0], deler[1]);
-                if(leggeTilKunEn) break;
-                nesteLinje = sc.hasNextLine() ? sc.nextLine() : null;
+                if(leggeTilKunEn) {
+                    print("\nPasient er lagt til i systemet!");
+                    return null;
+                }
+            } catch (ArrayIndexOutOfBoundsException e) {
+                if(feilVedLinje("Du har ikke tastet inn nok informasjon. Pasient ikke opprettet.",
+                        nesteLinje, leggeTilKunEn)) return null;
             }
-            if(leggeTilKunEn) print("\nPasient er lagt til i systemet!");
-            return nesteLinje;
-        } catch (ArrayIndexOutOfBoundsException e) {
-            print("Du har ikke tastet inn nok informasjon. Pasient ikke opprettet.");
-            return null;
+            nesteLinje = sc.hasNextLine() ? sc.nextLine() : null;
         }
+        if(leggeTilKunEn) print("Ugyldig inndata. Pasient ikke opprettet.");
+        return nesteLinje;
     }
 
     private static void leggTilPasient(String navn, String fodselsnr) {
@@ -303,27 +306,33 @@ public abstract class Legesystem {
     }
 
     private static String leggTilLegemidler(Scanner sc, boolean leggeTilKunEn) {
-        try {
-            String nesteLinje = sc.hasNextLine() ? sc.nextLine() : null;
-            while (nesteLinje != null && !nesteLinje.contains("#")) {
+        String nesteLinje = sc.hasNextLine() ? sc.nextLine() : null;
+        while (nesteLinje != null && !nesteLinje.contains("#")) {
+            try {
                 String[] deler = nesteLinje.trim().split(",");
                 String navn = deler[0], type = deler[1];
                 int pris = Integer.parseInt(deler[2]);
                 double virkestoff = Double.parseDouble(deler[3]);
                 int styrke = (deler.length > 4) ? Integer.parseInt(deler[4]) : 0;
                 leggTilLegemiddel(type, navn, pris, virkestoff, styrke);
-                if(leggeTilKunEn) break;
-                nesteLinje = sc.hasNextLine() ? sc.nextLine() : null;
+                if(leggeTilKunEn) {
+                    print("\nLegemiddel er lagt til i systemet!");
+                    return null;
+                }
+            } catch (ArrayIndexOutOfBoundsException e) {
+                if(feilVedLinje("Du har ikke tastet inn nok informasjon. Legemiddel ikke opprettet.",
+                        nesteLinje, leggeTilKunEn)) return null;
+            } catch (NumberFormatException e) {
+                if(feilVedLinje("Pris, virkestoff og styrke maa vaere tall. Legemiddel ikke opprettet.",
+                        nesteLinje, leggeTilKunEn)) return null;
+            } catch (IllegalArgumentException e) {
+                if(feilVedLinje("Legemiddelet kan kun vaere vanlig, vanedannende eller narkotisk. Ikke opprettet.",
+                        nesteLinje, leggeTilKunEn)) return null;
             }
-            if(leggeTilKunEn) print("\nLegemiddel er lagt til i systemet!");
-            return nesteLinje;
-        } catch (ArrayIndexOutOfBoundsException e) {
-            print("Du har ikke tastet inn nok informasjon. Legemiddel ikke opprettet.");
-            return null;
-        } catch (IllegalArgumentException e) {
-            print("Legemiddelet kan kun vaere vanlig, vanedannende eller narkotisk. Ikke opprettet.");
-            return null;
+            nesteLinje = sc.hasNextLine() ? sc.nextLine() : null;
         }
+        if(leggeTilKunEn) print("Ugyldig inndata. Legemiddel ikke opprettet.");
+        return nesteLinje;
     }
 
     private static void leggTilLegemiddel(String type, String navn, int pris, double virkestoff, int styrke) {
@@ -337,20 +346,23 @@ public abstract class Legesystem {
     }
 
     private static String leggTilLeger(Scanner sc, Boolean leggeTilKunEn) {
-        try {
-            String nesteLinje = sc.hasNextLine() ? sc.nextLine() : null;
-            while (nesteLinje != null && !nesteLinje.contains("#")) {
+        String nesteLinje = sc.hasNextLine() ? sc.nextLine() : null;
+        while (nesteLinje != null && !nesteLinje.contains("#")) {
+            try {
                 String[] deler = nesteLinje.trim().split(",");
                 leggTilLege(deler[0], deler[1]);
-                if(leggeTilKunEn) break;
-                nesteLinje = sc.hasNextLine() ? sc.nextLine() : null;
+                if(leggeTilKunEn) {
+                    print("\nLege er lagt til i systemet!");
+                    return null;
+                }
+            } catch (ArrayIndexOutOfBoundsException e) {
+                if(feilVedLinje("Du har ikke tastet inn nok informasjon. Lege ikke opprettet.",
+                        nesteLinje, leggeTilKunEn)) return null;
             }
-            if(leggeTilKunEn) print("\nLege er lagt til i systemet!");
-            return nesteLinje;
-        } catch (ArrayIndexOutOfBoundsException e) {
-            print("Du har ikke tastet inn nok informasjon. Lege ikke opprettet.");
-            return null;
+            nesteLinje = sc.hasNextLine() ? sc.nextLine() : null;
         }
+        if(leggeTilKunEn) print("Ugyldig inndata. Lege ikke opprettet.");
+        return nesteLinje;
     }
 
     public static void leggTilLege(String navn, String kontrollkode) {
@@ -359,9 +371,9 @@ public abstract class Legesystem {
     }
 
     private static String leggTilResepter(Scanner sc, Boolean leggeTilKunEn) {
-        try {
-            String nesteLinje = sc.hasNextLine() ? sc.nextLine() : null;
-            while (nesteLinje != null && !nesteLinje.contains("#")) {
+        String nesteLinje = sc.hasNextLine() ? sc.nextLine() : null;
+        while (nesteLinje != null && !nesteLinje.contains("#")) {
+            try {
                 String[] deler = nesteLinje.trim().split(",");
                 Legemiddel legemiddel = legemidler.hent(Integer.parseInt(deler[0]));
                 Lege lege = null;
@@ -371,24 +383,20 @@ public abstract class Legesystem {
                 String type = deler[3];
                 int reit = (deler.length == 5) ? Integer.parseInt(deler[4]) : 3;
                 leggTilResept(type, legemiddel, lege, pasient, reit);
-                if(leggeTilKunEn) break;
-                nesteLinje = sc.hasNextLine() ? sc.nextLine() : null;
+                if(leggeTilKunEn) {
+                    print("\nResept er lagt til i systemet!");
+                    return null;
+                }
+            } catch (UlovligUtskrift e) {
+                if(feilVedLinje(e.getMessage() + ". Resept ikke opprettet.", nesteLinje, leggeTilKunEn)) return null;
+            } catch (ArrayIndexOutOfBoundsException | UgyldigListeindeks | IllegalArgumentException e) {
+                if(feilVedLinje("Du har tastet inn informasjon som ikke finnes eller ikke nok informasjon. Resept ikke opprettet.",
+                        nesteLinje, leggeTilKunEn)) return null;
             }
-            if(leggeTilKunEn) print("\nResept er lagt til i systemet!");
-            return nesteLinje;
-        } catch (UlovligUtskrift e) {
-            print(e.getMessage() + ". Resept ikke opprettet.");
-            return null;
-        } catch (ArrayIndexOutOfBoundsException e) {
-            print("Du har tastet inn informasjon som ikke finnes eller ikke nok informasjon. Resept ikke opprettet.");
-            return null;
-        } catch (UgyldigListeindeks e) {
-            print("Du har tastet inn informasjon som ikke finnes eller ikke nok informasjon. Resept ikke opprettet.");
-            return null;
-        } catch (IllegalArgumentException e) {
-            print("Du har tastet inn informasjon som ikke finnes eller ikke nok informasjon. Resept ikke opprettet.");
-            return null;
+            nesteLinje = sc.hasNextLine() ? sc.nextLine() : null;
         }
+        if(leggeTilKunEn) print("Ugyldig inndata. Resept ikke opprettet.");
+        return nesteLinje;
     }
 
     private static void leggTilResept(String type, Legemiddel legemiddel, Lege lege,
@@ -403,6 +411,14 @@ public abstract class Legesystem {
         } else if (type.equals("blaa")) {
             resepter.leggTil(lege.skrivBlaaResept(legemiddel, pasient, reit));
         } else throw new IllegalArgumentException();
+    }
+
+    // Skriver feilmeldingen. Fra datafila hoppes bare linjen over, og innlesingen fortsetter.
+    // Returnerer true naar kalleren skal avbryte (ved innlegging av ett element fra menyen).
+    private static boolean feilVedLinje(String melding, String linje, boolean leggeTilKunEn) {
+        print(melding);
+        if(!leggeTilKunEn) print("Hopper over linje i datafila: " + linje);
+        return leggeTilKunEn;
     }
 
     private static void print(String string) {
