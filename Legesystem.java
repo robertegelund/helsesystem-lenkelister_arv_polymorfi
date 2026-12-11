@@ -306,7 +306,7 @@ public abstract class Legesystem {
                 String navn = deler[0], type = deler[1];
                 int pris = Integer.parseInt(deler[2]);
                 double virkestoff = Double.parseDouble(deler[3]);
-                int styrke = (deler.length == 4) ? Integer.parseInt(deler[3]) : 0;
+                int styrke = (deler.length > 4) ? Integer.parseInt(deler[4]) : 0;
                 leggTilLegemiddel(type, navn, pris, virkestoff, styrke);
                 if(leggeTilKunEn) break;
                 nesteLinje = sc.hasNextLine() ? sc.nextLine() : null;
