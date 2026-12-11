@@ -156,6 +156,8 @@ public abstract class Legesystem {
             brukEnResept(pasientID, Integer.parseInt(brukerInput));
         } catch(UgyldigListeindeks e) {
             print("Pasienten eller resepten eksisterer ikke. Ingen resept brukt.");
+        } catch(NumberFormatException e) {
+            print("ID maa vaere et heltall. Ingen resept brukt.");
         } catch(IllegalArgumentException e) {
             print("Resepten med angitt ID eksisterer ikke for pasienten. Ingen resept brukt.");
         }
@@ -210,7 +212,7 @@ public abstract class Legesystem {
         IndeksertListe<Resept> pasResepter = pasienter.hent(pasientID).hentResepter();
         Resept resept = null;
         for(Resept pasResept : pasResepter) {
-            if(pasResept == resepter.hent(reseptID)) {
+            if(pasResept.hentID() == reseptID) {
                 resept = pasResept;
             }
         }
