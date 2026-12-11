@@ -11,32 +11,29 @@ public class Lege implements Comparable<Lege> {
 
     public Resept skrivHvitResept(Legemiddel legemiddel, Pasient pasient, int reit) throws UlovligUtskrift {
         if(legemiddel instanceof Narkotisk) throw new UlovligUtskrift(this, legemiddel);
-        HvitResept nyResept = new HvitResept(legemiddel, this, pasient, reit);
-        utskrevneResepter.leggTil(nyResept); pasient.leggTilResept(nyResept);
-        return nyResept;
+        return registrer(new HvitResept(legemiddel, this, pasient, reit), pasient);
     }
     
     public Resept skrivMilResept(Legemiddel legemiddel, Pasient pasient) throws UlovligUtskrift {
         if(legemiddel instanceof Narkotisk) throw new UlovligUtskrift(this, legemiddel);
-        MilResept nyResept = new MilResept(legemiddel, this, pasient);
-        utskrevneResepter.leggTil(nyResept); pasient.leggTilResept(nyResept);
-        return nyResept;
+        return registrer(new MilResept(legemiddel, this, pasient), pasient);
     }
 
     public Resept skrivPResept(Legemiddel legemiddel, Pasient pasient, int reit) throws UlovligUtskrift {
         if(legemiddel instanceof Narkotisk) throw new UlovligUtskrift(this, legemiddel);
-        PResept nyResept = new PResept(legemiddel, this, pasient, reit);
-        utskrevneResepter.leggTil(nyResept); pasient.leggTilResept(nyResept);
-        return nyResept;
+        return registrer(new PResept(legemiddel, this, pasient, reit), pasient);
     }
     
     public Resept skrivBlaaResept(Legemiddel legemiddel, Pasient pasient, int reit) throws UlovligUtskrift {
         if(legemiddel instanceof Narkotisk) throw new UlovligUtskrift(this, legemiddel);
-        BlaaResept nyResept = new BlaaResept(legemiddel, this, pasient, reit);
-        utskrevneResepter.leggTil(nyResept); pasient.leggTilResept(nyResept);
-        return nyResept;
+        return registrer(new BlaaResept(legemiddel, this, pasient, reit), pasient);
     }
 
+    protected Resept registrer(Resept nyResept, Pasient pasient) {
+        utskrevneResepter.leggTil(nyResept);
+        pasient.leggTilResept(nyResept);
+        return nyResept;
+    }
 
     @Override
     public String toString() {

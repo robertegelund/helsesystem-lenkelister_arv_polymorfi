@@ -28,7 +28,7 @@ public class IndeksertListe<E> extends Lenkeliste<E> {
     }
 
     public void sett(int pos, E x) throws UgyldigListeindeks {
-        if(pos < 0 || pos >= stoerrelse || stoerrelse == 0) {
+        if(pos < 0 || pos >= stoerrelse) {
             throw new UgyldigListeindeks(pos);
         }
         
@@ -40,11 +40,9 @@ public class IndeksertListe<E> extends Lenkeliste<E> {
     }
 
     public E hent(int pos) throws UgyldigListeindeks {
-        if(pos < 0 || pos >= stoerrelse || stoerrelse == 0) {
+        if(pos < 0 || pos >= stoerrelse) {
             throw new UgyldigListeindeks(pos);
         }
-
-        if(pos == 0) return super.hent();
 
         Node peker = forste;
         for(int i = 0; i < pos; i++) {
@@ -54,7 +52,7 @@ public class IndeksertListe<E> extends Lenkeliste<E> {
     }
 
     public E fjern(int pos) throws UgyldigListeindeks {
-        if(pos < 0 || pos >= stoerrelse || stoerrelse == 0) {
+        if(pos < 0 || pos >= stoerrelse) {
             throw new UgyldigListeindeks(pos);
         }
 
@@ -66,6 +64,7 @@ public class IndeksertListe<E> extends Lenkeliste<E> {
         }
         E fjernetData = peker.neste.data;
         peker.neste = peker.neste.neste;
+        if(peker.neste == null) siste = peker;
         stoerrelse--;
         return fjernetData;
     }
