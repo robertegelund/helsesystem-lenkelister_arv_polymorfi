@@ -1,4 +1,5 @@
 import java.util.Iterator;
+import java.util.NoSuchElementException;
 
 abstract class Lenkeliste<E> implements Liste<E> {
     //I denne superklassen legges elementer inn bakerst og elementer fjernes forrerst (FIFO)
@@ -82,6 +83,7 @@ abstract class Lenkeliste<E> implements Liste<E> {
 
         @Override
         public E next() {
+            if(peker == null) throw new NoSuchElementException();
             E data = peker.data;
             peker = peker.neste;
             return data;
