@@ -38,6 +38,8 @@ public abstract class Legesystem {
                 nesteLinje = leggTilLeger(sc, false);
             } else if (nesteLinje.contains("Resepter")) {
                 nesteLinje = leggTilResepter(sc, false);
+            } else {
+                nesteLinje = sc.hasNextLine() ? sc.nextLine() : null;
             }
         }
         sc.close();
