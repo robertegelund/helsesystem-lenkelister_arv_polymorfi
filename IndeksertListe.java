@@ -66,6 +66,7 @@ public class IndeksertListe<E> extends Lenkeliste<E> {
         }
         E fjernetData = peker.neste.data;
         peker.neste = peker.neste.neste;
+        if(peker.neste == null) siste = peker;
         stoerrelse--;
         return fjernetData;
     }
